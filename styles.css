@@ -1446,3 +1446,31 @@ body,
     scroll-margin-top: 200px;
   }
 }
+
+/* Client feedback */
+.feedback-card {
+  margin: 0;
+}
+
+.feedback-card blockquote {
+  margin: 0 0 20px;
+  max-width: 75ch;
+}
+
+.feedback-card blockquote p {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.feedback-card figcaption {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.feedback-card .feedback-translation {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

@@ -10,6 +10,11 @@ let activeLanguage = "pl";
 
 const i18n = {
   pl: {
+    feedback: {
+      title: "Opinie klientów",
+      quote: "“Wszystko wyjaśnili w sposób, który naprawdę był zrozumiały, a ich zalecenia były praktyczne i łatwe do zastosowania. Wszystko zostało zrealizowane na czas, a cały proces przebiegał sprawnie i bez stresu.”",
+      author: "Aga — klientka Fifth Ace",
+    },
     meta: {
       title: "Fifth Ace | Cyber Essentials, audyty i testy penetracyjne dla MŚP w UK",
       description:
@@ -236,6 +241,11 @@ const i18n = {
     },
   },
   en: {
+    feedback: {
+      title: "Client feedback",
+      quote: "“They explained everything in a way that actually made sense, and their recommendations were practical and easy to follow. Everything was delivered on time, and the whole process felt smooth and stress-free.”",
+      author: "Aga — Fifth Ace client",
+    },
     meta: {
       title: "Fifth Ace | Cyber Essentials Readiness, Audits & Pentesting",
       description:
@@ -537,6 +547,11 @@ function applyLanguage(language) {
       node.textContent = translation;
     }
   });
+
+  const translationNote = document.querySelector("[data-feedback-translation]");
+  if (translationNote) {
+    translationNote.hidden = selectedLanguage !== "pl";
+  }
 
   languageButtons.forEach((button) => {
     const isActive = button.dataset.langSwitch === selectedLanguage;
