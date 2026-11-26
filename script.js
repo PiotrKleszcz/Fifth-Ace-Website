@@ -114,7 +114,7 @@ const i18n = {
     },
     leadMagnet: {
       title: "Sprawdź, gdzie stoisz — za darmo",
-      desc: "5-minutowa samoocena NIS2 dla MŚP — 12 pytań, natychmiastowy wynik i lista kontrolna w PDF przesyłana e-mailem.",
+      desc: "Bezpłatna lista kontrolna NIS2 dla MŚP. Uzyskaj dostęp do PDF po wypełnieniu krótkiego formularza — bez konieczności podawania adresu e-mail.",
       cta: "Pobierz darmową listę kontrolną NIS2",
     },
     seoHub: {
@@ -345,7 +345,7 @@ const i18n = {
     },
     leadMagnet: {
       title: "Check where you stand — for free",
-      desc: "A 5-minute NIS2 self-assessment for SMEs — 12 questions, an instant result, and a PDF checklist sent to your inbox.",
+      desc: "Free NIS2 checklist for SMEs. Access the PDF after completing a short form — no email address required.",
       cta: "Download the free NIS2 checklist",
     },
     seoHub: {
