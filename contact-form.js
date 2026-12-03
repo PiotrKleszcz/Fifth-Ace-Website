@@ -29,14 +29,15 @@
     let frame = document.querySelector(".contact-form");
     if (!frame) return;
     const url = `https://tally.so/embed/${forms[lang]}?alignLeft=1&hideTitle=1&transparentBackground=0&dynamicHeight=1`;
-    if (frame.dataset.tallySrc !== url) {
+    if ((frame.dataset.tallySrc || frame.getAttribute("src")) !== url) {
       // A fresh iframe discards the previous form's height and embed state.
       const replacement = frame.cloneNode(false);
-      replacement.removeAttribute("src");
       replacement.removeAttribute("data-loaded");
       replacement.removeAttribute("style");
       replacement.height = "532";
-      replacement.dataset.tallySrc = url;
+      replacement.removeAttribute("data-tally-src");
+      replacement.removeAttribute("data-tally-embed-widget-initialized");
+      replacement.src = url;
       replacement.title = titles[lang];
       frame.replaceWith(replacement);
       frame = replacement;
@@ -46,9 +47,5 @@
   }
 
   document.addEventListener("fifthace:language", (event) => update(event.detail));
-  let language = document.documentElement.lang;
-  if (document.querySelector("[data-lang-switch]")) {
-    try { language = localStorage.getItem("fifthace_lang") || language; } catch (_) {}
-  }
-  update(language);
+  update(document.documentElement.lang);
 })();

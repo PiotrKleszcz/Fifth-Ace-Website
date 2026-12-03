@@ -480,31 +480,9 @@ function getTranslation(language, key) {
   }, i18n[language]);
 }
 
-const STORAGE_KEYS = {
-  language: "fifthace_lang",
-  theme: "fifthace_theme",
-};
-
 function t(key, replacements = {}) {
   const template = getTranslation(activeLanguage, key) ?? getTranslation("pl", key) ?? "";
   return template.replace(/\{(\w+)\}/g, (_, token) => replacements[token] ?? "");
-}
-
-function getStoredString(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch (error) {
-    return null;
-  }
-}
-
-function setStoredString(key, value) {
-  try {
-    localStorage.setItem(key, value);
-    return true;
-  } catch (error) {
-    return false;
-  }
 }
 
 function escapeHtml(value) {
@@ -560,7 +538,6 @@ function applyLanguage(language) {
   });
 
   document.dispatchEvent(new CustomEvent("fifthace:language", { detail: selectedLanguage }));
-  setStoredString(STORAGE_KEYS.language, selectedLanguage);
 }
 
 if (yearNode) {
@@ -577,8 +554,7 @@ if (brandAvatarImage) {
   }
 }
 
-const savedLanguage = getStoredString(STORAGE_KEYS.language);
-applyLanguage(savedLanguage || "pl");
+applyLanguage("pl");
 
 languageButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -597,7 +573,6 @@ function applyTheme(theme) {
     btn.innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
     btn.setAttribute("aria-label", theme === "dark" ? "Włącz tryb jasny" : "Włącz tryb ciemny");
   }
-  setStoredString(STORAGE_KEYS.theme, theme);
 }
 
 const themeToggleBtn = document.createElement("button");
@@ -620,10 +595,7 @@ themeToggleBtn.addEventListener("click", () => {
   applyTheme(current === "dark" ? "light" : "dark");
 });
 
-const initialTheme =
-  getStoredString(STORAGE_KEYS.theme) ||
-  (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-applyTheme(initialTheme);
+applyTheme("dark");
 
 const revealItems = document.querySelectorAll(".reveal");
 
